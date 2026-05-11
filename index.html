@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notas</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Dancing+Script:wght@600&family=Inter:wght@400;600;700&family=Playfair+Display:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       PANTALLA: Listado de notas
+  ════════════════════════════════════════ -->
+  <div id="screen-list" class="screen">
+
+    <header class="list-header">
+      <h1 class="list-title">Proyecto Notas</h1>
+      <div class="list-header-actions">
+        <button id="btn-open-settings" class="btn-header-icon" title="Configuración" aria-label="Configuración">⚙️</button>
+        <button id="btn-new-note" class="btn-new-note" aria-label="Nueva nota">
+          <span class="btn-new-note-icon">＋</span>
+          <span>Nueva nota</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="list-separator"></div>
+
+    <main id="notes-bg-area" class="notes-bg-area">
+      <ul id="notes-list" class="notes-list"></ul>
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">📝</div>
+        <p class="empty-title">No hay notas todavía</p>
+        <p class="empty-sub">Empieza creando tu primera nota</p>
+        <button id="btn-first-note" class="btn-primary">Crear primera nota</button>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PANTALLA: Detalle / Edición de nota
+  ════════════════════════════════════════ -->
+  <div id="screen-detail" class="screen hidden">
+
+    <header class="screen-header">
+      <button id="btn-back" class="btn-icon-only" title="Volver" aria-label="Volver">←</button>
+      <span
+        id="note-name-input"
+        class="note-name-input screen-title"
+        contenteditable="true"
+        data-placeholder="Nombre de la nota..."
+        spellcheck="false"
+        role="textbox"
+        aria-label="Nombre de la nota"
+      ></span>
+      <div style="position:relative">
+        <button id="btn-detail-menu" class="btn-icon-only" title="Opciones" aria-label="Opciones">⋯</button>
+        <div id="note-menu-dropdown" class="dropdown hidden">
+          <button id="btn-save-note"          class="dropdown-item">💾 Guardar</button>
+          <button id="btn-discard-changes"    class="dropdown-item">↩ Descartar cambios</button>
+          <button id="btn-delete-note-detail" class="dropdown-item danger hidden">🗑 Eliminar nota</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="blocks-area" class="blocks-area"></main>
+
+    <div class="block-toolbar">
+      <button class="btn-add-block" data-type="heading" title="Añadir titulo">
+        <span class="toolbar-icon">H</span>
+      </button>
+      <button class="btn-add-block" data-type="paragraph" title="Añadir párrafo">
+        <span class="toolbar-icon">¶</span>
+      </button>
+      <button class="btn-add-block" data-type="image" title="Añadir imagen">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       MODAL: Configuración (fondo)
+  ════════════════════════════════════════ -->
+  <div id="settings-modal" role="dialog" aria-modal="true" aria-label="Configuración de fondo">
+    <div class="modal-inner">
+      <div class="settings-modal-header">
+        <h2 class="settings-modal-title">⚙️ Fondo del listado</h2>
+        <button class="close-modal" data-close="settings-modal" title="Cerrar" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="settings-section-label">Selecciona una imagen de fondo</p>
+      <div id="bg-options-grid" class="bg-options-grid"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       MODAL: Confirmar eliminación
+  ════════════════════════════════════════ -->
+  <div id="delete-modal-overlay" class="overlay modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal" role="alertdialog">
+      <h3 class="modal-title">Eliminar nota</h3>
+      <p id="delete-modal-msg" class="modal-message"></p>
+      <div class="modal-actions">
+        <button id="btn-cancel-delete" class="btn-text">Cancelar</button>
+        <button id="btn-confirm-delete" class="btn-danger">Eliminar nota</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       OVERLAY: Editor de bloque (action sheet)
+  ════════════════════════════════════════ -->
+  <div id="action-sheet-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div id="action-sheet" class="action-sheet">
+      <div class="action-sheet-handle"></div>
+      <div id="action-sheet-body" class="action-sheet-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/screens/Settings.js"></script>
+</body>
+</html>
